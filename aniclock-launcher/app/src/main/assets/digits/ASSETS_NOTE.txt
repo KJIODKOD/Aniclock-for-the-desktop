@@ -1,0 +1,4 @@
+The GIF previews were available in the conversation, but their original binary files
+were not present in the workspace. The GIFs in static/ and animated/ are temporary
+numeric glyphs generated to make the app build and show a working clock. Replace
+them with the supplied artwork before treating this as the final visual build.
