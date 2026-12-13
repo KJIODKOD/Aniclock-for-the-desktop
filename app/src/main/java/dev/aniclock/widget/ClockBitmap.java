@@ -96,11 +96,12 @@ final class ClockBitmap {
             float r = ((s.tintColor >> 16) & 0xFF) * b;
             float g = ((s.tintColor >> 8) & 0xFF) * b;
             float bl = (s.tintColor & 0xFF) * b;
+            float opacity = s.tintOpacityPct / 100f;
             return new ColorMatrixColorFilter(new ColorMatrix(new float[]{
                     0, 0, 0, 0, r,
                     0, 0, 0, 0, g,
                     0, 0, 0, 0, bl,
-                    0, 0, 0, 1, 0}));
+                    0, 0, 0, opacity, 0}));
         }
         ColorMatrix m = new ColorMatrix();
         m.setScale(b, b, b, 1f);

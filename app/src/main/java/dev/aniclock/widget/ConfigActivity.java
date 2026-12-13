@@ -93,11 +93,21 @@ public class ConfigActivity extends Activity {
         tint.setText("Свой цвет цифр");
         tint.setChecked(settings.tint);
         tint.setPadding(0, dp(12), 0, dp(4));
+        View tintOpacity = slider(
+                "Прозрачность своего цвета",
+                0,
+                100,
+                settings.tintOpacityPct,
+                " %",
+                value -> settings.tintOpacityPct = value);
+        tintOpacity.setVisibility(settings.tint ? View.VISIBLE : View.GONE);
         tint.setOnCheckedChangeListener((button, checked) -> {
             settings.tint = checked;
+            tintOpacity.setVisibility(checked ? View.VISIBLE : View.GONE);
             refresh();
         });
         root.addView(tint);
+        root.addView(tintOpacity);
         root.addView(hex("Цвет цифр HEX, напр. FFB300", settings.tintColor, value -> settings.tintColor = value));
         root.addView(hex("Цвет фона HEX, напр. 000000", settings.bgColor, value -> settings.bgColor = value));
 
